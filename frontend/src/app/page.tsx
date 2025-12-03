@@ -34,7 +34,8 @@ export default function Home() {
     setLoading(true);
     
     try {
-      const response = await axios.post('http://localhost:8000/api/search', {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+      const response = await axios.post(`${apiUrl}/api/search`, {
         url,
         query
       });
